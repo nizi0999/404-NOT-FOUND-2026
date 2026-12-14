@@ -1,1 +1,303 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f2;
+}
+button {
+  letter-spacing: -0.2px;
+}
+.bar {
+  gap: 16px;
+}
+.brand {
+  margin-right: auto;
+}
+nav {
+  margin-right: auto;
+  gap: 3px;
+}
+.avatar {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  background: #ffdf9a;
+  color: #45371d;
+  padding: 0;
+}
+.scan {
+  background: #e1f1e6;
+  color: #135839;
+}
+.hero {
+  background: linear-gradient(115deg, #d9f3d9, #ebf6cf);
+}
+.hero h1 {
+  margin-top: 8px;
+}
+.today {
+  font-weight: bold;
+  font-size: 13px;
+  color: #397154;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.hero .art {
+  height: 93%;
+}
+.quick {
+  display: none;
+}
+.item:hover {
+  border-radius: 12px;
+}
+.item .thumb {
+  background: #f2f7ef;
+}
+.item:nth-of-type(3) .thumb {
+  background: #fff1e7;
+}
+.item:nth-of-type(2) .thumb {
+  background: #eff5fc;
+}
+.item:nth-of-type(4) .thumb {
+  background: #fff6df;
+}
+.row .link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.option {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  background: #f0f6ef;
+  padding: 11px;
+  border-radius: 12px;
+  margin: 0;
+}
+.option input {
+  width: auto;
+  margin: 0;
+  accent-color: #176345;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+input[type="range"] {
+  accent-color: #176345;
+}
+.camera {
+  background: #edf7e9;
+  text-align: center;
+  padding: 22px;
+  border-radius: 16px;
+  margin-top: 16px;
+}
+.camera svg {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+}
+dialog {
+  max-height: 90dvh;
+}
+dialog p {
+  font-size: 15px;
+}
+.step {
+  background: #e4eee6;
+  height: 6px;
+  border-radius: 5px;
+  margin: 12px 0 22px;
+}
+.step div {
+  height: 100%;
+  background: #228359;
+  border-radius: 5px;
+}
+.sub {
+  font-size: 14px;
+  display: block;
+  margin-top: 8px;
+  color: #526d60;
+}
+@media (max-width: 1050px) {
+  nav button {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .bar > .primary {
+    display: none;
+  }
+  .quick {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .quick button {
+    flex: 1;
+  }
+  .bar > .scan {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .wrap {
+    width: 91%;
+  }
+  header {
+    border: none;
+    background: transparent;
+  }
+  .bar {
+    padding: 16px 0 0;
+  }
+  .bar nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    background: white;
+    padding: 8px 3% calc(9px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 20px #153c2310;
+    border-top: 1px solid #e4eae3;
+  }
+  .bar nav button {
+    flex: 1;
+    flex-direction: column;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand svg {
+    width: 33px;
+  }
+  .avatar {
+    height: 38px;
+    width: 38px;
+  }
+  .hero {
+    border-radius: 22px;
+    padding: 20px;
+    margin: 15px 0 13px;
+  }
+  .hero .art {
+    width: 40%;
+    right: -2%;
+    height: 114px;
+    top: 9px;
+  }
+  .hero h1 {
+    width: 65%;
+    margin: 5px 0;
+    font-size: 26px;
+  }
+  .hero p {
+    width: 64%;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .today {
+    font-size: 11px;
+  }
+  .stats {
+    border-top: 1px solid #bfdcbc;
+    padding-top: 13px;
+    margin-top: 17px;
+  }
+  .stat small {
+    font-size: 12px;
+  }
+  .stat b {
+    font-size: 22px;
+  }
+  .quick button {
+    padding: 14px 5px;
+  }
+  .quick .scan {
+    background: white;
+    border: 1px solid #bdd9c9;
+  }
+  .grid {
+    gap: 16px;
+  }
+  section {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  section > .row:first-child {
+    margin-bottom: 8px;
+  }
+  .item {
+    padding: 10px 0;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .thumb {
+    width: 43px;
+    height: 43px;
+    font-size: 26px !important;
+  }
+  .item small {
+    font-size: 13px;
+  }
+  .item:last-child {
+    padding-bottom: 0;
+  }
+  main {
+    padding-bottom: 95px;
+  }
+  #toast {
+    bottom: 95px;
+    z-index: 6;
+  }
+  .link {
+    padding: 7px 2px;
+  }
+  input,
+  select {
+    padding: 11px;
+  }
+  dialog {
+    padding: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .stat {
+    padding-left: 6px;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .hero {
+    padding: 15px;
+  }
+  .hero h1 {
+    font-size: 22px;
+  }
+  .item {
+    font-size: 14px;
+  }
+  .row h2 {
+    font-size: 18px;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1170px) {
+  .bar {
+    gap: 6px;
+  }
+  .bar button {
+    padding: 10px 8px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+}
 
