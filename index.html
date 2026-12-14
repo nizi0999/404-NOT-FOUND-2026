@@ -1,1 +1,1003 @@
-
+<!doctype html>
+<html lang="en-GB">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FoodSave • My kitchen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8faf6;
+      color: #193b30;
+      font:
+        16px "Trebuchet MS",
+        Arial,
+        sans-serif;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #e4eae3;
+    }
+    .wrap {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    .flex,
+    nav,
+    button,
+    .row,
+    .bar,
+    .brand,
+    .stats,
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bar,
+    .row {
+      justify-content: space-between;
+    }
+    .bar {
+      height: 82px;
+    }
+    .brand {
+      font-size: 26px;
+      letter-spacing: -1px;
+      font-weight: bold;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #dae3db;
+      background: white;
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      font-weight: bold;
+      justify-content: center;
+      font-size: 15px;
+      border: none;
+      background: none;
+    }
+    button:hover {
+      background: #e6efe5;
+    }
+    .primary {
+      background: #176345;
+      color: white;
+    }
+    .primary:hover {
+      background: #104832;
+    }
+    nav button {
+      color: #64736c;
+    }
+    nav .active {
+      color: #126043;
+      background: #e6f4e9;
+    }
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #dcf2db;
+      border-radius: 26px;
+      padding: 36px 4%;
+      margin: 32px 0;
+    }
+    .art {
+      position: absolute;
+      right: 2%;
+      bottom: 0;
+      width: 37%;
+      height: 100%;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(30px, 3.3vw, 44px);
+      letter-spacing: -1.8px;
+    }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.8px;
+    }
+    h3 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+    }
+    p,
+    small {
+      color: #5f7168;
+      line-height: 1.55;
+    }
+    p {
+      margin-top: 7px;
+    }
+    small {
+      font-size: 14px;
+    }
+    .stats {
+      margin-top: 30px;
+      gap: 0;
+    }
+    .stat {
+      padding: 0 28px;
+      border-left: 1px solid #b6d6bc;
+    }
+    .stat:first-child {
+      padding-left: 0;
+      border: none;
+    }
+    .stat b {
+      display: block;
+      font-size: 24px;
+    }
+    .circle {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff9;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.22fr 1fr;
+      gap: 26px;
+      margin-bottom: 50px;
+    }
+    section,
+    dialog {
+      background: white;
+      border-radius: 22px;
+      border: 1px solid #e0e8df;
+      padding: 24px;
+      box-shadow: 0 3px 8px #20372204;
+    }
+    section > .row:first-child {
+      margin-bottom: 14px;
+    }
+ .link {
+      color: #18704c;
+      padding: 8px;
+      font-size: 14px;
+    }
+    .item {
+      width: 100%;
+      text-align: left;
+      padding: 14px 0;
+      border-top: 1px solid #edf0eb;
+      border-radius: 0;
+      gap: 14px;
+      font-size: 16px;
+    }
+    .item small {
+      display: block;
+      font-weight: normal;
+      margin-top: 3px;
+    }
+    .item span:nth-child(2) {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    .thumb {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      background: #f5f6ee;
+      border-radius: 14px;
+    }
+    .tag {
+      background: #e7f5e9;
+      color: #256943;
+      border-radius: 30px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .red {
+      background: #ffe6df;
+      color: #b03924;
+    }
+    .gold {
+      background: #fff0ce;
+      color: #925406;
+    }
+    .dish {
+      height: 190px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #ffebbe;
+      position: relative;
+      margin: 8px 0 18px;
+    }
+    .dish > svg {
+      width: 100%;
+      height: 100%;
+    }
+    .dish .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: white;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 18px;
+    }
+    .muted {
+      color: #63766c;
+      font-size: 14px;
+    }
+    .block {
+      margin: 32px 0;
+    }
+    .recipes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: 16px;
+    }
+    .recipes section {
+      padding: 18px;
+    }
+    dialog {
+      width: min(450px, 94%);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #0b291f66;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    input,
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    select {
+      appearance: none;
+      background:
+        linear-gradient(45deg, transparent 50%, #386550 50%) right 21px
+          center/6px 6px no-repeat,
+        linear-gradient(135deg, #386550 50%, transparent 50%) right 15px
+          center/6px 6px no-repeat;
+    }
+    li {
+      margin: 10px 0;
+    }
+    .actions {
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .actions button {
+      flex: auto;
+    }
+    .danger {
+      color: #ae3928;
+    }
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #183a2e;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    @media (max-width: 970px) {
+      .stat {
+        padding: 0 14px;
+      }
+      .circle {
+        display: none;
+      }
+      nav button {
+        padding: 10px;
+      }
+      .grid {
+        gap: 15px;
+      }
+      section {
+        padding: 18px;
+      }
+      .art {
+        right: 0;
+        width: 34%;
+      }
+    }
+    @media (max-width: 800px) {
+      .bar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 14px 0 8px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+      }
+      nav button {
+        font-size: 14px;
+        padding: 10px 6px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        margin: 18px 0;
+        padding: 24px 18px;
+      }
+      .art {
+        height: 110px;
+        width: 31%;
+        top: 0;
+      }
+      .hero h1,
+      .hero p {
+        width: 70%;
+      }
+      .stats {
+        justify-content: space-between;
+      }
+      .stat {
+        padding: 0 0 0 12px;
+      }
+      .stat small {
+        font-size: 13px;
+      }
+      .item {
+        gap: 9px;
+      }
+      .thumb {
+        width: 44px;
+        height: 48px;
+      }
+      .tag {
+        font-size: 13px;
+        padding: 6px 9px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+    }
+    @media (max-width: 560px) {
+      nav button {
+        flex-direction: column;
+        gap: 5px;
+      }
+      .brand {
+        font-size: 23px;
+      }
+      .hero h1 {
+        font-size: 26px;
+        letter-spacing: -1px;
+      }
+      .hero p {
+        font-size: 14px;
+      }
+      .stats {
+        margin-top: 22px;
+      }
+      .stat b {
+        font-size: 21px;
+      }
+      .item > svg {
+        display: none;
+      }
+      .art {
+        top: 12px;
+      }
+      .row h3 {
+        font-size: 18px;
+      }
+      .dish {
+        height: 165px;
+      }
+    }</style
+  ><link rel="stylesheet" href="refresh.css" />
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="39" height="40" viewBox="0 0 40 40">
+          <path fill="#19704a" d="M2 15Q20 12 38 15Q38 38 20 38T2 15" />
+          <path
+            fill="#75b843"
+            d="M19 13Q7 14 7 3Q19 3 19 13M21 13Q21 0 35 1Q34 13 21 13"
+          />
+          <path
+            d="M13 23q7 10 14 0"
+            fill="none"
+            stroke="white"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          /></svg
+        >FoodSave
+      </div>
+      <nav></nav>
+      <button class="scan" onclick="scan()">Scan barcode</button
+      ><button class="primary" onclick="edit()">＋ Add food</button
+      ><button class="link" id="setupLink" onclick="setup(0)">Set up</button
+      ><button
+        class="avatar"
+        aria-label="Kitchen profile and settings"
+        onclick="setup(0)"
+      >
+        J
+      </button>
+    </div>
+  </header>
+  <main class="wrap"></main>
+  <dialog></dialog>
+  <div hidden id="toast" role="status"></div>
+  <template id="groceries">
+    <svg class="art" viewBox="0 0 400 245" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="210" cy="222" rx="171" ry="12" fill="#b6dfb9" />
+      <g fill="#69aa67">
+        <path
+          d="M91 213Q5 198 34 144Q63 145 91 213M323 189Q360 104 385 135Q391 164 323 189"
+        />
+        <path
+          d="M68 70l6 14 14 5-14 5-6 14-5-14-14-5 14-5M340 38l4 11 11 4-11 4-4 11-4-11-11-4 11-4"
+        />
+      </g>
+      <g
+        stroke="#253f29"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+        <g transform="rotate(-23 140 120)">
+          <rect x="108" y="14" width="57" height="162" rx="30" fill="#eba348" />
+          <path
+            d="M111 45q17 13 35 7M109 74q17 13 35 7M109 103q17 13 35 7"
+            stroke="#ffdc8a"
+            stroke-width="9"
+            fill="none"
+          />
+        </g>
+        <path
+          d="M210 126Q140 67 169 59Q156 21 194 38Q208 7 226 46Q251 40 242 73L227 119"
+          fill="#71ae47"
+        />
+        <path d="M196 54l23 66m-32-48 20 8 11-19" fill="none" />
+        <g transform="rotate(26 270 85)">
+          <path
+            fill="#408349"
+            d="M258 62Q225 22 251 24L268 46Q264 2 282 12L279 45Q311 13 309 37L278 68"
+          />
+          <path fill="#ff8939" d="M242 71Q236 48 268 51T297 76L276 173H258Z" />
+          <path d="M244 78h17m19 11h12" />
+        </g>
+        <path
+          fill="#83bf49"
+          d="M283 155Q271 116 302 113Q295 78 325 88Q358 67 356 103Q382 117 345 144L301 169"
+        />
+        <path d="M306 143l37-40m-18 19 2-17m-2 17 22-2" />
+        <path fill="#c98745" d="M98 105h207l-15 115H117Z" />
+        <path
+          fill="#f6c77a"
+          d="M98 105l14 6 14-6 14 6 14-6 14 6 14-6 14 6 14-6 14 6 14-6 14 6 14-6 14 115H117Z"
+        />
+        <path
+          d="M162 139v13m67-13v13m-67-7q31 65 67 0"
+          fill="none"
+          stroke-width="5"
+        />
+        <path
+          fill="#f65d3f"
+          d="M93 174C34 149 29 241 92 222C141 238 144 157 93 174Z"
+        />
+        <path
+          fill="#509442"
+          d="M90 176l-18-7 14-1-4-14 12 12 17-9-8 14 11 7-18-1-13 9Z"
+        />
+        <path
+          fill="#a3ca48"
+          d="M280 170C293 121 332 135 333 167C333 185 359 191 342 217C316 242 246 220 280 170Z"
+        />
+        <path
+          fill="#e6f29c"
+          d="M287 171C301 129 326 148 326 171C326 190 352 204 326 218C292 232 260 211 287 171Z"
+        />
+        <circle cx="306" cy="197" r="17" fill="#a75b33" />
+      </g>
+    </svg>
+  </template>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      main = $("main"),
+      modal = $("dialog");
+    const paths = [
+      "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      "M5 2h14v19H5zM5 10h14M8 6v1m0 6v3",
+      "M6 16a5 5 0 0 1 1-10 5 5 0 0 1 10 0 5 5 0 0 1 1 10v5H6zM6 17h12",
+      "M4 20v-6m7 6V4m7 16V9",
+      "M12 2a10 10 0 1 0 .01 0M12 6v6l4 2",
+      "M9 6l6 6-6 6",
+      "M4 21L16 9M6 18C-3 3 15 6 21 2c1 10-1 21-15 16Z",
+    ];
+    function icon(i) {
+      return (
+        '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="' +
+        paths[i] +
+        '"/></svg>'
+      );
+    }
+    const date = (n = 0) => {
+      let d = new Date();
+      d.setDate(d.getDate() + n);
+      return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+      ].join("-");
+    };
+    const days = (f) => (Date.parse(f.date) - Date.parse(date())) / 86400000;
+    const safe = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll('"', "&quot;");
+    const starter = [
+      ["Spinach", "150 g", 0],
+      ["Whole milk", "1 litre", 1],
+      ["Cherry tomatoes", "250 g", 2],
+      ["Eggs", "6 eggs", 3],
+      ["Bread", "1 loaf", 4],
+      ["Cheddar", "200 g", 7],
+      ["Pasta", "500 g", 90],
+      ["Bananas", "3 bananas", 5],
+      ["Oats", "400 g", 60],
+      ["Apples", "4 apples", 8],
+      ["Yoghurt", "500 g", 6],
+      ["Rice", "1 kg", 120],
+    ];
+     let data = JSON.parse(localStorage.getItem("foodsave-v1") || "null") || {
+      foods: starter.map(([name, qty, n], id) => ({
+        name,
+        qty,
+        date: date(n),
+        id,
+        type: [0, 1, 10].includes(id) ? "Use by" : "Best before",
+      })),
+      log: [],
+    };
+    let profile = JSON.parse(localStorage.getItem("kitchen") || "{}");
+    let page = 0,
+      foods = data.foods,
+      timer;
+    function save(msg) {
+      localStorage.setItem("foodsave-v1", JSON.stringify(data));
+      modal.close();
+      render();
+      clearTimeout(timer);
+      $("#toast").textContent = msg;
+      $("#toast").hidden = false;
+      timer = setTimeout(() => ($("#toast").hidden = true), 2300);
+    }
+    const names = ["Dashboard", "My pantry", "Recipes", "Impact"];
+    function go(i) {
+      page = i;
+      render();
+      scrollTo(0, 0);
+    }
+    const recipes = [
+      [
+        "Spinach & tomato omelette",
+        10,
+        ["spinach", "tomato", "egg"],
+        "Whisk the eggs. Soften the tomatoes and spinach in a lightly oiled frying pan. Pour in the eggs and cook until set. Fold and serve.",
+      ],
+      [
+        "Tomato & spinach pasta",
+        20,
+        ["tomato", "spinach", "pasta", "cheddar"],
+        "Boil the pasta according to the packet. Soften the tomatoes in oil, stir in spinach, then toss with drained pasta and grated cheddar.",
+      ],
+      [
+        "Banana porridge",
+        8,
+        ["banana", "oats", "milk"],
+        "Simmer oats in milk, stirring until thick. Mash half a banana into the oats and slice the rest on top.",
+      ],
+      [
+        "Apple yoghurt bowl",
+        5,
+        ["apple", "yoghurt", "oats"],
+        "Chop an apple and spoon it over yoghurt. Sprinkle with oats and stir.",
+      ],
+    ];
+    function rank() {
+      return recipes
+        .map(([name, time, ings], i) => {
+          let matches = ings.map((x) =>
+              foods.find(
+                (f) => days(f) >= 0 && f.name.toLowerCase().includes(x),
+              ),
+            ),
+            count = matches.filter(Boolean).length,
+            soon = matches.filter((f) => f && days(f) <= 3);
+          return {
+            name,
+            time,
+            ings,
+            i,
+            count,
+            soon,
+            matches,
+            score:
+              (count / ings.length) * 60 +
+              soon.length * 10 -
+              time / 5 +
+              preference(i, ings, time),
+          };
+        })
+        .sort((a, b) => b.score - a.score);
+    }
+    function dish(i) {
+      let filling = "";
+      for (let n = 0; n < 24; n++) {
+        let x = 150 + Math.cos(n * 2.4) * Math.sqrt(n) * 18,
+          y = 112 + Math.sin(n * 2.4) * Math.sqrt(n) * 17;
+        filling +=
+          '<g transform="translate(' +
+          x +
+          " " +
+          y +
+          ") rotate(" +
+          n * 89 +
+          ')">' +
+          (i < 2
+            ? n % 3 === 0
+              ? '<circle r="14" fill="#dc472a"/><circle r="10" fill="#ff8461"/><path d="M0 -10V10M-10 0H10" stroke="#ffcd8a" stroke-width="3"/>'
+              : '<path d="M-17 0Q-4-21 18 0Q0 19-17 0" fill="' +
+                (n % 2 ? "#387844" : "#649940") +
+                '"/><path d="M-16 0H10" stroke="#aad065" stroke-width="2"/>'
+            : n % 2
+              ? '<ellipse rx="10" ry="5" fill="#bc7940"/>'
+              : '<circle r="15" fill="' +
+                (i === 2 ? "#ffe494" : "#ff9570") +
+                '"/><circle r="5" fill="#dca251"/>') +
+          "</g>";
+      }
+      return (
+        '<svg viewBox="0 0 420 190"><g transform="translate(70 -7)"><path d="M240 126L380 46" stroke="#213f38" stroke-width="30" stroke-linecap="round"/><circle cx="150" cy="112" r="122" fill="#e7bd79"/><circle cx="150" cy="106" r="122" fill="' +
+        (i ? "#fffef7" : "#24413d") +
+        '"/><circle cx="150" cy="106" r="108" fill="' +
+        (i > 1 ? "#f3ddba" : "#ffbd45") +
+        '"/>' +
+        filling +
+        (i === 0
+          ? '<path d="M46 88Q134 148 250 144C215 240 57 236 46 88" fill="#ffdc63" stroke="#efa12f" stroke-width="5"/><path d="M78 126q40 62 111 55" fill="none" stroke="#ffed93" stroke-width="12" stroke-linecap="round"/>'
+          : "") +
+        '</g><g fill="#568f46"><path d="M48 160Q8 166 9 132Q39 127 48 160M49 157Q39 121 77 113Q82 139 49 157M375 147Q392 112 416 130Q400 156 375 147"/></g></svg>'
+      );
+    }
+    function card(r) {
+      return (
+        '<div class="dish">' +
+        dish(r.i) +
+        '<span class="tag flex">' +
+        icon(4) +
+        r.time +
+        " min</span></div><h3>" +
+        r.name +
+        "</h3><p>" +
+        r.count +
+        " of " +
+        r.ings.length +
+        ' ingredients in your pantry</p><button class="wide primary" onclick="recipe(' +
+        r.i +
+        ')">View recipe</button>'
+      );
+    }
+    function recipe(i) {
+      let r = rank().find((x) => x.i === i);
+      show(
+        r.name,
+        "<p>" +
+          r.time +
+          " minutes · Serves " +
+          (profile.people || 1) +
+          " · " +
+          r.count +
+          " of " +
+          r.ings.length +
+          " ingredients matched by name. Check quantities.</p><ul>" +
+          r.ings
+            .map(
+              (x, j) =>
+                "<li>" +
+                [
+                  [40, 80, 2],
+                  [100, 40, 90, 20],
+                  [1, 45, 200],
+                  [1, 150, 30],
+                ][i][j] *
+                  (profile.people || 1) +
+                (["banana", "apple", "egg"].includes(x)
+                  ? " × "
+                  : x === "milk"
+                    ? " ml "
+                    : " g ") +
+                safe(x) +
+                (r.matches[j] ? "" : " (missing)") +
+                "</li>",
+            )
+            .join("") +
+          "</ul><p>" +
+          recipes[i][3] +
+          '</p><button class="primary wide" onclick="modal.close();go(1)">Manage pantry</button>',
+      );
+    }
+    function item(f) {
+      let d = days(f),
+        emoji =
+          Object.entries({
+            spinach: "🥬",
+            milk: "🥛",
+            tomato: "🍅",
+            egg: "🥚",
+            bread: "🍞",
+            cheddar: "🧀",
+            pasta: "🍝",
+            banana: "🍌",
+            oats: "🥣",
+            apple: "🍎",
+            yoghurt: "🥣",
+            rice: "🍚",
+          }).find(([x]) => f.name.toLowerCase().includes(x))?.[1] || "🛒";
+      return (
+        '<button class="item" onclick="edit(' +
+        f.id +
+        ')"><span class="thumb" style="font-size:32px">' +
+        emoji +
+        "</span><span>" +
+        safe(f.name) +
+        "<small>" +
+        safe(f.qty) +
+        (page === 1
+          ? " · " +
+            f.type +
+            " " +
+            new Date(f.date).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              timeZone: "UTC",
+            })
+          : "") +
+        '</small></span><span class="tag ' +
+        (d <= 0 ? "red" : d <= 3 ? "gold" : "") +
+        '">' +
+        (d < 0
+          ? "Past date"
+          : d === 0
+            ? "Today"
+            : d === 1
+              ? "Tomorrow"
+              : "In " + d + " days") +
+        "</span>" +
+        icon(5) +
+        "</button>"
+      );
+    }
+    function render() {
+      $("#setupLink").textContent = profile.lang ? "Settings" : "Set up";
+      $(".avatar").textContent = (profile.first || "FoodSave")[0].toUpperCase();
+      $("nav").innerHTML = names
+        .map(
+          (name, i) =>
+            '<button class="' +
+            (page === i ? "active" : "") +
+            '" onclick="go(' +
+            i +
+            ')">' +
+            icon(i) +
+            name +
+            "</button>",
+        )
+        .join("");
+      foods.sort((a, b) => days(a) - days(b));
+      let soon = foods.filter((f) => days(f) >= 0 && days(f) <= 3),
+        used = data.log.filter((l) => l.action === "Used").length;
+      let stats =
+        '<div class="stats">' +
+        [
+          [1, foods.length, "Pantry items"],
+          [4, soon.length, "Expiring soon"],
+          [6, used, "Items used"],
+        ]
+          .map(
+            ([i, n, t]) =>
+              '<div class="stat"><div class="circle">' +
+              icon(i) +
+              "</div><div><b>" +
+              n +
+              "</b><small>" +
+              t +
+              "</small></div></div>",
+          )
+          .join("") +
+        "</div>";
+      let past = foods.filter((f) => days(f) < 0);
+      if (page === 0)
+        main.innerHTML =
+          '<div class="hero">' +
+          $("#groceries").innerHTML +
+          '<div class="today">' +
+          new Date().toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "short",
+          }) +
+          "</div><h1>Hello, " +
+          safe(profile.first || "there") +
+          "!</h1><p>" +
+          (soon.length
+            ? "You have <b>" +
+              soon.length +
+              (soon.length === 1 ? " item" : " items") +
+              "</b> due within the next 3 days."
+            : "No items due in the next 3 days.") +
+          "</p>" +
+          stats +
+          "</div>" +
+          (past.length
+            ? '<button class="red block" onclick="go(1)">Review past dates (' +
+              past.length +
+              ")</button>"
+            : "") +
+          '<div class="grid"><section><div class="row"><h2>Use these first</h2><button class="link" onclick="go(1)">View pantry</button></div>' +
+          (soon.map(item).join("") ||
+            "<p>Nothing due soon. Your pantry is up to date.</p>") +
+          '</section><section><div class="row"><h2>Meal suggestion</h2><button class="link" onclick="go(2)">All recipes</button></div>' +
+          card(rank()[0]) +
+          "</section></div>";
+      if (page === 1) {
+        main.innerHTML =
+          '<section class="block"><h1>My pantry</h1><p>Select an item to edit it or record what happened to it.</p><input type="search" aria-label="Search pantry" placeholder="Search food…" class="block"><div id="list"></div></section>';
+        let search = $("input");
+        search.oninput = () =>
+          ($("#list").innerHTML =
+            foods
+              .filter((f) =>
+                f.name.toLowerCase().includes(search.value.toLowerCase()),
+              )
+              .map(item)
+              .join("") || "<p>No items found.</p>");
+        search.oninput();
+      }
+      if (page === 2)
+        main.innerHTML =
+          '<div class="block"><h1>Recipes</h1><p>Ranked by ingredients you have, upcoming dates and cooking time.</p></div><div class="recipes block">' +
+          rank()
+            .map((r) => "<section>" + card(r) + "</section>")
+            .join("") +
+          "</div>";
+      if (page === 3)
+        main.innerHTML =
+          '<section class="block"><h1>Impact</h1>' +
+          stats +
+          "<p>" +
+          (data.log.length - used) +
+          ' items wasted</p><h2 class="block">Activity</h2>' +
+          (data.log
+            .map(
+              (l) =>
+                "<p>" +
+                safe(l.name) +
+                " · " +
+                safe(l.qty) +
+                " · " +
+                l.action +
+                " · " +
+                l.when +
+                "</p>",
+            )
+            .join("") ||
+            "<p>Mark pantry items as used or wasted to start tracking.</p>") +
+          "</section>";
+      if (page < 2)
+        main
+          .querySelector(page ? ".block" : ".hero")
+          .insertAdjacentHTML(
+            page ? "beforebegin" : "afterend",
+            '<div class="quick"><button class="primary" onclick="edit()">＋ Add food</button><button class="scan" onclick="scan()">' +
+              barcodeIcon +
+              " Scan barcode</button></div>",
+          );
+    }
+    function show(title, html) {
+      modal.innerHTML =
+        '<div class="row"><h2>' +
+        safe(title) +
+        '</h2><button aria-label="Close" onclick="modal.close()">✕</button></div>' +
+        html;
+      modal.showModal();
+    }
+    function edit(id, product) {
+      let f = foods.find((x) => x.id === id);
+      show(
+        f ? "Edit food" : "Add food",
+        '<form><label>Food name<input required maxlength="60" name="name" placeholder="e.g. Spinach" value="' +
+          safe(f?.name || product?.name || "") +
+          '"></label><label>Quantity<input required maxlength="32" name="qty" placeholder="e.g. 150 g" value="' +
+          safe(f?.qty || product?.qty || "") +
+          '"></label><label>Date type<select name="type"><option>Use by</option><option ' +
+          (f?.type === "Best before" ? "selected" : "") +
+          '>Best before</option></select></label><label>Date<input type="date" required name="date" value="' +
+          (f?.date || "") +
+          '"></label><button class="primary wide">' +
+          (f ? "Save changes" : "Add to pantry") +
+          "</button></form>" +
+          (f
+            ? '<div class="flex actions"><button class="tag" id="use">Used</button><button class="gold" id="waste">Wasted</button><button class="danger" id="remove">Delete</button></div>'
+            : ""),
+      );
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        let v = Object.fromEntries(new FormData(e.target));
+        if (!v.name.trim() || !v.qty.trim())
+          return alert("Enter a food name and quantity.");
+        if (f) Object.assign(f, v);
+        else foods.push({ ...v, barcode: product?.code, id: Date.now() });
+        save(f ? "Changes saved" : "Added to pantry");
+      };
+      if (!f)
+        $("form").insertAdjacentHTML(
+          "afterbegin",
+          product
+            ? "<p>Barcode " +
+                safe(product.code) +
+                " · " +
+                safe(product.source) +
+                "</p><small>Check the details and enter the date from the pack.</small>"
+            : '<button type="button" class="wide scan" onclick="scan()">Scan a barcode</button>',
+        );
+      if (f) {
+        function remove(action) {
+          if (action) data.log.unshift({ ...f, action, when: date() });
+          foods.splice(foods.indexOf(f), 1);
+          save(action ? "Recorded as " + action.toLowerCase() : "Item deleted");
+        }
+        $("#use").onclick = () => remove("Used");
+        $("#waste").onclick = () => remove("Wasted");
+        $("#remove").onclick = () => {
+          if (confirm("Delete this item without recording it?")) remove();
+        };
+      }
+    }
+  </script>
+  <script src="zxing.js"></script>
+  <script src="app.js"></script>
+</html>
