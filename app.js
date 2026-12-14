@@ -52,6 +52,7 @@ const cookingNotes = [
   ["Mixing bowl, frying pan and spatula", "Make small fritters and wait until the edges hold together before turning. Cook in batches rather than crowding the pan.", "Use thawed, drained peas instead of sweetcorn."],
 ];
 function cookingGuide(i) {
+  if (!cookingNotes[i]) return "<h3>Method</h3><p>" + safe(recipes[i][3]) + "</p>";
   const [equipment, tip, swap] = cookingNotes[i];
   const steps = recipes[i][3].split(/(?<=\.)\s+/);
   return "<h3>Equipment</h3><p>" + safe(equipment) + "</p><h3>Method</h3><ol>" +
@@ -430,9 +431,53 @@ function applyLanguage() {
     ...labels[Math.max(0, languages.indexOf(profile.lang))].split("|"),
   );
 }
-applyLanguage();
-render();
-
-if (!localStorage.getItem("kitchen")) {
-   setup(0);
+const databaseMode = location.protocol !== "file:";
+let writingPantry = false;
+async function writePantry(action, item, before, message) {
+  if (writingPantry) return;
+  writingPantry = true;
+  try {
+    const response = await fetch("/api/pantry", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({action, item, before, when: date()}),
+    });
+    if (!response.ok) throw Error(await response.json());
+    data = await response.json();
+    foods = data.foods;
+    save(message);
+  } catch (error) {
+    alert("Could not confirm the pantry change: " + error.message);
+  } finally {
+    writingPantry = false;
+  }
 }
+async function startKitchen() {
+  if (databaseMode) {
+    try {
+      const response = await fetch("/api/kitchen");
+      if (!response.ok) throw Error();
+      const kitchen = await response.json();
+      data = { foods: kitchen.foods, log: kitchen.log };
+      foods = data.foods;
+      for (const row of kitchen.recipes) {
+        const existing = recipes.findIndex(r => r[0] === row.name);
+        const ingredients = row.ingredients.map(x => x.food);
+        const entry = [row.name, row.minutes, ingredients, row.method,
+          row.ingredients.map(x => x.per_person), recipes[existing]?.[5], row.ingredients.map(x => x.unit)];
+        if (existing < 0) recipes.push(entry);
+        else recipes[existing] = entry;
+        for (const name of ingredients) if (!ingredientNames.has(name)) {
+          ingredientNames.add(name);
+          $("#ingredient-options").append(new Option(name));
+        }
+      }
+    } catch {
+      main.textContent = "The kitchen database is unavailable. Start the Feedme server and reload.";
+      return;
+    }
+  }
+  applyLanguage();
+  render();
+  if (!localStorage.getItem("kitchen")) setup(0);
+}
+startKitchen();

@@ -1,16 +1,9 @@
-# 404-NOT-FOUND-2026
-Hackathon-2026
-# FoodSave
+# Feedme
 
-A hackathon prototype that tracks pantry dates, ranks four recipes, and logs used or wasted food.
+Open this folder in VS Code and press F5 (Open Feedme in Chrome). The Serve Feedme task starts the local SQLite backend and Chrome opens http://127.0.0.1:8000/. Stop the task to shut down the server.
 
-Extract the ZIP first. Open index.html in a modern browser for a quick look. For consistent local storage and barcode lookups, use the local server below.
+Alternatively, with Node.js 24 installed, run `node server.cjs` in this directory and visit the same address. On Windows the batch launcher runs this command.
 
-Open [FoodSave](http://127.0.0.1:8000/). Press Ctrl+C to stop the server. These links work on the computer running the server. For a real phone, use a hosted HTTPS copy.
+The server reads recipes and ingredient quantities from Feedme.db and saves pantry changes and used/wasted activity there. Feedme.sql is the original database seed, not a script to rerun on an existing kitchen. Profile and display preferences remain in browser storage. The server listens only on this computer.
 
-## Files
-
-- index.html contains the dashboard, pantry, local storage and recipe logic.
-- refresh.css contains responsive styles that extend the styles in index.html.
-- app.js handles profile setup, preferences, photo decoding and product lookup.
-- zxing.js is the bundled @zxing/library 0.21.3 decoder. See ZXing-LICENSE.txt.
+Opening index.html directly still runs the offline browser-storage version; it does not modify SQLite. Existing file-mode pantry data is not automatically imported or deleted.

@@ -585,7 +585,7 @@
       foods = data.foods,
       timer;
     function save(msg) {
-      localStorage.setItem("foodsave-v1", JSON.stringify(data));
+      if (!databaseMode) localStorage.setItem("foodsave-v1", JSON.stringify(data));
       modal.close();
       render();
       clearTimeout(timer);
@@ -670,6 +670,7 @@
         .sort((a, b) => b.score - a.score);
     }
     function dish(i) {
+      if (i >= cookingNotes.length) return "";
       const column = i % 4, row = Math.floor(i / 4);
       return '<div class="recipe-photo" role="img" aria-label="' + safe(recipes[i][0]) +
         '" style="background-position:' + column * 100 / 3 + '% ' + row * 100 / 3 + '%"></div>';
@@ -682,7 +683,7 @@
         icon(4) +
         r.time +
         " min</span></div><h3>" +
-        r.name +
+        safe(r.name) +
         "</h3><p>" +
         r.count +
         " of " +
@@ -711,7 +712,7 @@
                 "<li>" +
                 recipes[i][4][j] *
                   (profile.people || 1) +
-                (["banana", "apple", "egg"].includes(x)
+                (recipes[i][6] ? " " + safe(recipes[i][6][j]) + " " : ["banana", "apple", "egg"].includes(x)
                   ? " × "
                   : x === "milk"
                     ? " ml "
@@ -936,6 +937,9 @@
         let v = Object.fromEntries(new FormData(e.target));
         if (!v.name.trim() || !v.qty.trim())
           return alert("Enter a food name and quantity.");
+        if (databaseMode) return writePantry(f ? "edit" : "add",
+          { ...f, ...v, id: f?.id ?? Date.now(), barcode: f?.barcode ?? product?.code }, f,
+          f ? "Changes saved" : "Added to pantry");
         if (f) Object.assign(f, v);
         else foods.push({ ...v, barcode: product?.code, id: Date.now() });
         save(f ? "Changes saved" : "Added to pantry");
@@ -953,6 +957,8 @@
         );
       if (f) {
         function remove(action) {
+          if (databaseMode) return writePantry(action || "delete", f, f,
+            action ? "Recorded as " + action.toLowerCase() : "Item deleted");
           if (action) data.log.unshift({ ...f, action, when: date() });
           foods.splice(foods.indexOf(f), 1);
           save(action ? "Recorded as " + action.toLowerCase() : "Item deleted");
