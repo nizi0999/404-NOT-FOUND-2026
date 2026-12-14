@@ -270,21 +270,41 @@ function setup(step) {
   show(
     screens[step][0],
     '<div class="step"><div style="width:' +
-      ((step + 1) * 100) / 3 +
+      ((step + 1) * 100) / screens.length +
       '%"></div></div><form>' +
       screens[step][1] +
       '<div class="flex actions">' +
       (step ? '<button type="button" id="back">Back</button>' : "") +
       '<button class="primary">' +
-      (step === 2 ? "Save profile" : "Continue") +
+      (step === screens.length - 1
+    ? "Save profile"
+    : "Continue") +
       "</button></div></form>",
   );
-  function collect() {
+ function collect() {
+
+    // Collect information from the current form
     let f = new FormData($("form"));
+
+    // Save normal input fields
     Object.assign(draft, Object.fromEntries(f));
-    for (let k of step === 1 ? ["diet"] : step === 2 ? ["gear", "skip"] : [])
-      draft[k] = f.getAll(k);
-  }
+
+    // Save dietary preferences
+    if (step === 1) {
+        draft.diet = f.getAll("diet");
+    }
+
+    // Save appliances and dislikes
+    if (step === 2) {
+        draft.gear = f.getAll("gear");
+        draft.skip = f.getAll("skip");
+    }
+
+    // Save nutrient goals
+    if (step === 3) {
+        draft.nutrients = f.getAll("nutrients");
+    }
+}
   if (step)
     $("#back").onclick = () => {
       collect();
@@ -293,7 +313,9 @@ function setup(step) {
   $("form").onsubmit = (e) => {
     e.preventDefault();
     collect();
-    if (step < 2) return setup(step + 1);
+   if (step < screens.length - 1) {
+    return setup(step + 1);
+}
     draft.avoid = [...draft.skip, ...draft.dislikes.split(",")]
       .map((x) =>
         x
