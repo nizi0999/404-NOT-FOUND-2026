@@ -581,3 +581,367 @@
       ["Yoghurt", "500 g", 6],
       ["Rice", "1 kg", 120],
     ];
+     let data = JSON.parse(localStorage.getItem("foodsave-v1") || "null") || {
+      foods: starter.map(([name, qty, n], id) => ({
+        name,
+        qty,
+        date: date(n),
+        id,
+        type: [0, 1, 10].includes(id) ? "Use by" : "Best before",
+      })),
+      log: [],
+    };
+    let profile = JSON.parse(localStorage.getItem("kitchen") || "{}");
+    let page = 0,
+      foods = data.foods,
+      timer;
+    function save(msg) {
+      localStorage.setItem("foodsave-v1", JSON.stringify(data));
+      modal.close();
+      render();
+      clearTimeout(timer);
+      $("#toast").textContent = msg;
+      $("#toast").hidden = false;
+      timer = setTimeout(() => ($("#toast").hidden = true), 2300);
+    }
+    const names = ["Dashboard", "My pantry", "Recipes", "Impact"];
+    function go(i) {
+      page = i;
+      render();
+      scrollTo(0, 0);
+    }
+    const recipes = [
+      [
+        "Spinach & tomato omelette",
+        10,
+        ["spinach", "tomato", "egg"],
+        "Whisk the eggs. Soften the tomatoes and spinach in a lightly oiled frying pan. Pour in the eggs and cook until set. Fold and serve.",
+      ],
+      [
+        "Tomato & spinach pasta",
+        20,
+        ["tomato", "spinach", "pasta", "cheddar"],
+        "Boil the pasta according to the packet. Soften the tomatoes in oil, stir in spinach, then toss with drained pasta and grated cheddar.",
+      ],
+      [
+        "Banana porridge",
+        8,
+        ["banana", "oats", "milk"],
+        "Simmer oats in milk, stirring until thick. Mash half a banana into the oats and slice the rest on top.",
+      ],
+      [
+        "Apple yoghurt bowl",
+        5,
+        ["apple", "yoghurt", "oats"],
+        "Chop an apple and spoon it over yoghurt. Sprinkle with oats and stir.",
+      ],
+    ];
+    function rank() {
+      return recipes
+        .map(([name, time, ings], i) => {
+          let matches = ings.map((x) =>
+              foods.find(
+                (f) => days(f) >= 0 && f.name.toLowerCase().includes(x),
+              ),
+            ),
+            count = matches.filter(Boolean).length,
+            soon = matches.filter((f) => f && days(f) <= 3);
+          return {
+            name,
+            time,
+            ings,
+            i,
+            count,
+            soon,
+            matches,
+            score:
+              (count / ings.length) * 60 +
+              soon.length * 10 -
+              time / 5 +
+              preference(i, ings, time),
+          };
+        })
+        .sort((a, b) => b.score - a.score);
+    }
+    function dish(i) {
+      let filling = "";
+      for (let n = 0; n < 24; n++) {
+        let x = 150 + Math.cos(n * 2.4) * Math.sqrt(n) * 18,
+          y = 112 + Math.sin(n * 2.4) * Math.sqrt(n) * 17;
+        filling +=
+          '<g transform="translate(' +
+          x +
+          " " +
+          y +
+          ") rotate(" +
+          n * 89 +
+          ')">' +
+          (i < 2
+            ? n % 3 === 0
+              ? '<circle r="14" fill="#dc472a"/><circle r="10" fill="#ff8461"/><path d="M0 -10V10M-10 0H10" stroke="#ffcd8a" stroke-width="3"/>'
+              : '<path d="M-17 0Q-4-21 18 0Q0 19-17 0" fill="' +
+                (n % 2 ? "#387844" : "#649940") +
+                '"/><path d="M-16 0H10" stroke="#aad065" stroke-width="2"/>'
+            : n % 2
+              ? '<ellipse rx="10" ry="5" fill="#bc7940"/>'
+              : '<circle r="15" fill="' +
+                (i === 2 ? "#ffe494" : "#ff9570") +
+                '"/><circle r="5" fill="#dca251"/>') +
+          "</g>";
+      }
+      return (
+        '<svg viewBox="0 0 420 190"><g transform="translate(70 -7)"><path d="M240 126L380 46" stroke="#213f38" stroke-width="30" stroke-linecap="round"/><circle cx="150" cy="112" r="122" fill="#e7bd79"/><circle cx="150" cy="106" r="122" fill="' +
+        (i ? "#fffef7" : "#24413d") +
+        '"/><circle cx="150" cy="106" r="108" fill="' +
+        (i > 1 ? "#f3ddba" : "#ffbd45") +
+        '"/>' +
+        filling +
+        (i === 0
+          ? '<path d="M46 88Q134 148 250 144C215 240 57 236 46 88" fill="#ffdc63" stroke="#efa12f" stroke-width="5"/><path d="M78 126q40 62 111 55" fill="none" stroke="#ffed93" stroke-width="12" stroke-linecap="round"/>'
+          : "") +
+        '</g><g fill="#568f46"><path d="M48 160Q8 166 9 132Q39 127 48 160M49 157Q39 121 77 113Q82 139 49 157M375 147Q392 112 416 130Q400 156 375 147"/></g></svg>'
+      );
+    }
+    function card(r) {
+      return (
+        '<div class="dish">' +
+        dish(r.i) +
+        '<span class="tag flex">' +
+        icon(4) +
+        r.time +
+        " min</span></div><h3>" +
+        r.name +
+        "</h3><p>" +
+        r.count +
+        " of " +
+        r.ings.length +
+        ' ingredients in your pantry</p><button class="wide primary" onclick="recipe(' +
+        r.i +
+        ')">View recipe</button>'
+      );
+    }
+    function recipe(i) {
+      let r = rank().find((x) => x.i === i);
+      show(
+        r.name,
+        "<p>" +
+          r.time +
+          " minutes · Serves " +
+          (profile.people || 1) +
+          " · " +
+          r.count +
+          " of " +
+          r.ings.length +
+          " ingredients matched by name. Check quantities.</p><ul>" +
+          r.ings
+            .map(
+              (x, j) =>
+                "<li>" +
+                [
+                  [40, 80, 2],
+                  [100, 40, 90, 20],
+                  [1, 45, 200],
+                  [1, 150, 30],
+                ][i][j] *
+                  (profile.people || 1) +
+                (["banana", "apple", "egg"].includes(x)
+                  ? " × "
+                  : x === "milk"
+                    ? " ml "
+                    : " g ") +
+                safe(x) +
+                (r.matches[j] ? "" : " (missing)") +
+                "</li>",
+            )
+            .join("") +
+          "</ul><p>" +
+          recipes[i][3] +
+          '</p><button class="primary wide" onclick="modal.close();go(1)">Manage pantry</button>',
+      );
+    }
+    function item(f) {
+      let d = days(f),
+        emoji =
+          Object.entries({
+            spinach: "🥬",
+            milk: "🥛",
+            tomato: "🍅",
+            egg: "🥚",
+            bread: "🍞",
+            cheddar: "🧀",
+            pasta: "🍝",
+            banana: "🍌",
+            oats: "🥣",
+            apple: "🍎",
+            yoghurt: "🥣",
+            rice: "🍚",
+          }).find(([x]) => f.name.toLowerCase().includes(x))?.[1] || "🛒";
+      return (
+        '<button class="item" onclick="edit(' +
+        f.id +
+        ')"><span class="thumb" style="font-size:32px">' +
+        emoji +
+        "</span><span>" +
+        safe(f.name) +
+        "<small>" +
+        safe(f.qty) +
+        (page === 1
+          ? " · " +
+            f.type +
+            " " +
+            new Date(f.date).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              timeZone: "UTC",
+            })
+          : "") +
+        '</small></span><span class="tag ' +
+        (d <= 0 ? "red" : d <= 3 ? "gold" : "") +
+        '">' +
+        (d < 0
+          ? "Past date"
+          : d === 0
+            ? "Today"
+            : d === 1
+              ? "Tomorrow"
+              : "In " + d + " days") +
+        "</span>" +
+        icon(5) +
+        "</button>"
+      );
+    }
+    function render() {
+      $("#setupLink").textContent = profile.lang ? "Settings" : "Set up";
+      $(".avatar").textContent = (profile.first || "FoodSave")[0].toUpperCase();
+      $("nav").innerHTML = names
+        .map(
+          (name, i) =>
+            '<button class="' +
+            (page === i ? "active" : "") +
+            '" onclick="go(' +
+            i +
+            ')">' +
+            icon(i) +
+            name +
+            "</button>",
+        )
+        .join("");
+      foods.sort((a, b) => days(a) - days(b));
+      let soon = foods.filter((f) => days(f) >= 0 && days(f) <= 3),
+        used = data.log.filter((l) => l.action === "Used").length;
+      let stats =
+        '<div class="stats">' +
+        [
+          [1, foods.length, "Pantry items"],
+          [4, soon.length, "Expiring soon"],
+          [6, used, "Items used"],
+        ]
+          .map(
+            ([i, n, t]) =>
+              '<div class="stat"><div class="circle">' +
+              icon(i) +
+              "</div><div><b>" +
+              n +
+              "</b><small>" +
+              t +
+              "</small></div></div>",
+          )
+          .join("") +
+        "</div>";
+      let past = foods.filter((f) => days(f) < 0);
+      if (page === 0)
+        main.innerHTML =
+          '<div class="hero">' +
+          $("#groceries").innerHTML +
+          '<div class="today">' +
+          new Date().toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "short",
+          }) +
+          "</div><h1>Hello, " +
+          safe(profile.first || "there") +
+          "!</h1><p>" +
+          (soon.length
+            ? "You have <b>" +
+              soon.length +
+              (soon.length === 1 ? " item" : " items") +
+              "</b> due within the next 3 days."
+            : "No items due in the next 3 days.") +
+          "</p>" +
+          stats +
+          "</div>" +
+          (past.length
+            ? '<button class="red block" onclick="go(1)">Review past dates (' +
+              past.length +
+              ")</button>"
+            : "") +
+          '<div class="grid"><section><div class="row"><h2>Use these first</h2><button class="link" onclick="go(1)">View pantry</button></div>' +
+          (soon.map(item).join("") ||
+            "<p>Nothing due soon. Your pantry is up to date.</p>") +
+          '</section><section><div class="row"><h2>Meal suggestion</h2><button class="link" onclick="go(2)">All recipes</button></div>' +
+          card(rank()[0]) +
+          "</section></div>";
+      if (page === 1) {
+        main.innerHTML =
+          '<section class="block"><h1>My pantry</h1><p>Select an item to edit it or record what happened to it.</p><input type="search" aria-label="Search pantry" placeholder="Search food…" class="block"><div id="list"></div></section>';
+        let search = $("input");
+        search.oninput = () =>
+          ($("#list").innerHTML =
+            foods
+              .filter((f) =>
+                f.name.toLowerCase().includes(search.value.toLowerCase()),
+              )
+              .map(item)
+              .join("") || "<p>No items found.</p>");
+        search.oninput();
+      }
+      if (page === 2)
+        main.innerHTML =
+          '<div class="block"><h1>Recipes</h1><p>Ranked by ingredients you have, upcoming dates and cooking time.</p></div><div class="recipes block">' +
+          rank()
+            .map((r) => "<section>" + card(r) + "</section>")
+            .join("") +
+          "</div>";
+      if (page === 3)
+        main.innerHTML =
+          '<section class="block"><h1>Impact</h1>' +
+          stats +
+          "<p>" +
+          (data.log.length - used) +
+          ' items wasted</p><h2 class="block">Activity</h2>' +
+          (data.log
+            .map(
+              (l) =>
+                "<p>" +
+                safe(l.name) +
+                " · " +
+                safe(l.qty) +
+                " · " +
+                l.action +
+                " · " +
+                l.when +
+                "</p>",
+            )
+            .join("") ||
+            "<p>Mark pantry items as used or wasted to start tracking.</p>") +
+          "</section>";
+      if (page < 2)
+        main
+          .querySelector(page ? ".block" : ".hero")
+          .insertAdjacentHTML(
+            page ? "beforebegin" : "afterend",
+            '<div class="quick"><button class="primary" onclick="edit()">＋ Add food</button><button class="scan" onclick="scan()">' +
+              barcodeIcon +
+              " Scan barcode</button></div>",
+          );
+    }
+    function show(title, html) {
+      modal.innerHTML =
+        '<div class="row"><h2>' +
+        safe(title) +
+        '</h2><button aria-label="Close" onclick="modal.close()">✕</button></div>' +
+        html;
+      modal.showModal();
+    }
