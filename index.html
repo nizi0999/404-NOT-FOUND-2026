@@ -288,3 +288,296 @@
         linear-gradient(135deg, #386550 50%, transparent 50%) right 15px
           center/6px 6px no-repeat;
     }
+    li {
+      margin: 10px 0;
+    }
+    .actions {
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .actions button {
+      flex: auto;
+    }
+    .danger {
+      color: #ae3928;
+    }
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #183a2e;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    @media (max-width: 970px) {
+      .stat {
+        padding: 0 14px;
+      }
+      .circle {
+        display: none;
+      }
+      nav button {
+        padding: 10px;
+      }
+      .grid {
+        gap: 15px;
+      }
+      section {
+        padding: 18px;
+      }
+      .art {
+        right: 0;
+        width: 34%;
+      }
+    }
+    @media (max-width: 800px) {
+      .bar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 14px 0 8px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+      }
+      nav button {
+        font-size: 14px;
+        padding: 10px 6px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        margin: 18px 0;
+        padding: 24px 18px;
+      }
+      .art {
+        height: 110px;
+        width: 31%;
+        top: 0;
+      }
+      .hero h1,
+      .hero p {
+        width: 70%;
+      }
+      .stats {
+        justify-content: space-between;
+      }
+      .stat {
+        padding: 0 0 0 12px;
+      }
+      .stat small {
+        font-size: 13px;
+      }
+      .item {
+        gap: 9px;
+      }
+      .thumb {
+        width: 44px;
+        height: 48px;
+      }
+      .tag {
+        font-size: 13px;
+        padding: 6px 9px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+    }
+    @media (max-width: 560px) {
+      nav button {
+        flex-direction: column;
+        gap: 5px;
+      }
+      .brand {
+        font-size: 23px;
+      }
+      .hero h1 {
+        font-size: 26px;
+        letter-spacing: -1px;
+      }
+      .hero p {
+        font-size: 14px;
+      }
+      .stats {
+        margin-top: 22px;
+      }
+      .stat b {
+        font-size: 21px;
+      }
+      .item > svg {
+        display: none;
+      }
+      .art {
+        top: 12px;
+      }
+      .row h3 {
+        font-size: 18px;
+      }
+      .dish {
+        height: 165px;
+      }
+    }</style
+  ><link rel="stylesheet" href="refresh.css" />
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="39" height="40" viewBox="0 0 40 40">
+          <path fill="#19704a" d="M2 15Q20 12 38 15Q38 38 20 38T2 15" />
+          <path
+            fill="#75b843"
+            d="M19 13Q7 14 7 3Q19 3 19 13M21 13Q21 0 35 1Q34 13 21 13"
+          />
+          <path
+            d="M13 23q7 10 14 0"
+            fill="none"
+            stroke="white"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          /></svg
+        >FoodSave
+      </div>
+      <nav></nav>
+      <button class="scan" onclick="scan()">Scan barcode</button
+      ><button class="primary" onclick="edit()">＋ Add food</button
+      ><button class="link" id="setupLink" onclick="setup(0)">Set up</button
+      ><button
+        class="avatar"
+        aria-label="Kitchen profile and settings"
+        onclick="setup(0)"
+      >
+        J
+      </button>
+    </div>
+  </header>
+  <main class="wrap"></main>
+  <dialog></dialog>
+  <div hidden id="toast" role="status"></div>
+  <template id="groceries">
+    <svg class="art" viewBox="0 0 400 245" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="210" cy="222" rx="171" ry="12" fill="#b6dfb9" />
+      <g fill="#69aa67">
+        <path
+          d="M91 213Q5 198 34 144Q63 145 91 213M323 189Q360 104 385 135Q391 164 323 189"
+        />
+        <path
+          d="M68 70l6 14 14 5-14 5-6 14-5-14-14-5 14-5M340 38l4 11 11 4-11 4-4 11-4-11-11-4 11-4"
+        />
+      </g>
+      <g
+        stroke="#253f29"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+        <g transform="rotate(-23 140 120)">
+          <rect x="108" y="14" width="57" height="162" rx="30" fill="#eba348" />
+          <path
+            d="M111 45q17 13 35 7M109 74q17 13 35 7M109 103q17 13 35 7"
+            stroke="#ffdc8a"
+            stroke-width="9"
+            fill="none"
+          />
+        </g>
+        <path
+          d="M210 126Q140 67 169 59Q156 21 194 38Q208 7 226 46Q251 40 242 73L227 119"
+          fill="#71ae47"
+        />
+        <path d="M196 54l23 66m-32-48 20 8 11-19" fill="none" />
+        <g transform="rotate(26 270 85)">
+          <path
+            fill="#408349"
+            d="M258 62Q225 22 251 24L268 46Q264 2 282 12L279 45Q311 13 309 37L278 68"
+          />
+          <path fill="#ff8939" d="M242 71Q236 48 268 51T297 76L276 173H258Z" />
+          <path d="M244 78h17m19 11h12" />
+        </g>
+        <path
+          fill="#83bf49"
+          d="M283 155Q271 116 302 113Q295 78 325 88Q358 67 356 103Q382 117 345 144L301 169"
+        />
+        <path d="M306 143l37-40m-18 19 2-17m-2 17 22-2" />
+        <path fill="#c98745" d="M98 105h207l-15 115H117Z" />
+        <path
+          fill="#f6c77a"
+          d="M98 105l14 6 14-6 14 6 14-6 14 6 14-6 14 6 14-6 14 6 14-6 14 6 14-6 14 115H117Z"
+        />
+        <path
+          d="M162 139v13m67-13v13m-67-7q31 65 67 0"
+          fill="none"
+          stroke-width="5"
+        />
+        <path
+          fill="#f65d3f"
+          d="M93 174C34 149 29 241 92 222C141 238 144 157 93 174Z"
+        />
+        <path
+          fill="#509442"
+          d="M90 176l-18-7 14-1-4-14 12 12 17-9-8 14 11 7-18-1-13 9Z"
+        />
+        <path
+          fill="#a3ca48"
+          d="M280 170C293 121 332 135 333 167C333 185 359 191 342 217C316 242 246 220 280 170Z"
+        />
+        <path
+          fill="#e6f29c"
+          d="M287 171C301 129 326 148 326 171C326 190 352 204 326 218C292 232 260 211 287 171Z"
+        />
+        <circle cx="306" cy="197" r="17" fill="#a75b33" />
+      </g>
+    </svg>
+  </template>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      main = $("main"),
+      modal = $("dialog");
+    const paths = [
+      "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      "M5 2h14v19H5zM5 10h14M8 6v1m0 6v3",
+      "M6 16a5 5 0 0 1 1-10 5 5 0 0 1 10 0 5 5 0 0 1 1 10v5H6zM6 17h12",
+      "M4 20v-6m7 6V4m7 16V9",
+      "M12 2a10 10 0 1 0 .01 0M12 6v6l4 2",
+      "M9 6l6 6-6 6",
+      "M4 21L16 9M6 18C-3 3 15 6 21 2c1 10-1 21-15 16Z",
+    ];
+    function icon(i) {
+      return (
+        '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="' +
+        paths[i] +
+        '"/></svg>'
+      );
+    }
+    const date = (n = 0) => {
+      let d = new Date();
+      d.setDate(d.getDate() + n);
+      return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+      ].join("-");
+    };
+    const days = (f) => (Date.parse(f.date) - Date.parse(date())) / 86400000;
+    const safe = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll('"', "&quot;");
+    const starter = [
+      ["Spinach", "150 g", 0],
+      ["Whole milk", "1 litre", 1],
+      ["Cherry tomatoes", "250 g", 2],
+      ["Eggs", "6 eggs", 3],
+      ["Bread", "1 loaf", 4],
+      ["Cheddar", "200 g", 7],
+      ["Pasta", "500 g", 90],
+      ["Bananas", "3 bananas", 5],
+      ["Oats", "400 g", 60],
+      ["Apples", "4 apples", 8],
+      ["Yoghurt", "500 g", 6],
+      ["Rice", "1 kg", 120],
+    ];
