@@ -233,17 +233,40 @@ function setup(step) {
         '"></label><p>Common dislikes</p>' +
         options("skip", ["Coriander", "Spice", "Cream", "Eggs", "Milk"]) +
         "<p>What equipment do you have?</p>" +
-        options("gear", [
-          "Oven",
-          "Air fryer",
-          "Microwave",
-          "Hob",
-          "Pot",
-          "Slow cooker",
-        ]) +
-        "<small>Time, hob availability and dislikes affect recipe order. Always check ingredients yourself.</small>",
-    ],
-  ];
+       options("gear", [
+    "Oven",
+    "Air fryer",
+    "Microwave",
+    "Hob",
+    "Pot",
+    "Slow cooker",
+]) +
+"<small>Time, hob availability and dislikes affect recipe order. Always check ingredients yourself.</small>",
+],
+
+// Fourth setup screen – Nutrient goals
+[
+    "Your nutrient goals",
+
+    "<p>What would you like to focus on in your meals?</p>" +
+
+    "<small>You can select more than one option.</small>" +
+
+    options("nutrients", [
+        "Higher protein",
+        "Higher fibre",
+        "Lower sugar",
+        "Lower salt",
+        "Lower saturated fat",
+        "More iron",
+        "More calcium",
+        "Balanced nutrition"
+    ]) +
+
+    "<small>You can change your nutrient goals at any time in Settings.</small>",
+],
+
+];
   show(
     screens[step][0],
     '<div class="step"><div style="width:' +
