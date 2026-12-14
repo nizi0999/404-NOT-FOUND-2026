@@ -424,10 +424,13 @@
       }
     }</style
   ><link rel="stylesheet" href="refresh.css" />
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header>
     <div class="wrap bar">
       <div class="brand feedme-wordmark">Feedme<span aria-hidden="true">.</span></div>
-      <nav></nav>
+      <nav aria-label="Main navigation"></nav>
+      <button onclick="displaySettings()">Display</button>
+      <button id="theme-switch" onclick="toggleTheme()">Dark mode</button>
       <button class="scan" onclick="scan()">Scan barcode</button
       ><button class="primary" onclick="edit()">＋ Add food</button
       ><button class="link" id="setupLink" onclick="setup(0)">Set up</button
@@ -440,8 +443,9 @@
       </button>
     </div>
   </header>
-  <main class="wrap"></main>
-  <dialog></dialog>
+  <main class="wrap" id="main" tabindex="-1"></main>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <datalist id="ingredient-options"></datalist>
   <div hidden id="toast" role="status"></div>
   <template id="groceries">
     <svg class="art" viewBox="0 0 400 245" xmlns="http://www.w3.org/2000/svg">
@@ -593,6 +597,7 @@
     function go(i) {
       page = i;
       render();
+      main.focus({ preventScroll: true });
       scrollTo(0, 0);
     }
     const recipes = [
@@ -699,7 +704,7 @@
           r.count +
           " of " +
           r.ings.length +
-          " ingredients matched by name. Check quantities.</p><ul>" +
+          " ingredients matched by name. Check quantities.</p><h3>Ingredients</h3><ul>" +
           r.ings
             .map(
               (x, j) =>
@@ -716,9 +721,8 @@
                 "</li>",
             )
             .join("") +
-          "</ul><p>" +
-          recipes[i][3] +
-          '</p><button class="primary wide" onclick="modal.close();go(1)">Manage pantry</button>',
+          "</ul>" + cookingGuide(i) +
+          '<button class="primary wide" onclick="modal.close();go(1)">Manage pantry</button>',
       );
     }
     function item(f) {
@@ -780,7 +784,7 @@
         .map(
           (name, i) =>
             '<button class="' +
-            (page === i ? "active" : "") +
+            (page === i ? 'active" aria-current="page' : "") +
             '" onclick="go(' +
             i +
             ')">' +
@@ -901,17 +905,18 @@
     }
     function show(title, html) {
       modal.innerHTML =
-        '<div class="row"><h2>' +
+        '<div class="row"><h2 id="dialog-title" tabindex="-1">' +
         safe(title) +
         '</h2><button aria-label="Close" onclick="modal.close()">✕</button></div>' +
         html;
       modal.showModal();
+      $("#dialog-title").focus();
     }
     function edit(id, product) {
       let f = foods.find((x) => x.id === id);
       show(
         f ? "Edit food" : "Add food",
-        '<form><label>Food name<input required maxlength="60" name="name" placeholder="e.g. Spinach" value="' +
+        '<form><label>Food name<input list="ingredient-options" required maxlength="60" name="name" placeholder="e.g. Spinach" value="' +
           safe(f?.name || product?.name || "") +
           '"></label><label>Quantity<input required maxlength="32" name="qty" placeholder="e.g. 150 g" value="' +
           safe(f?.qty || product?.qty || "") +

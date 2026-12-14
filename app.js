@@ -1,4 +1,97 @@
 
+const ingredientNames = new Set([
+  ...recipes.flatMap((recipe) => recipe[2]),
+  ...starter.map(([name]) => name.toLowerCase()),
+  ...("aubergine|beetroot|bell pepper|black beans|butternut squash|cabbage|cauliflower|celery|courgette|edamame|frozen peas|green beans|kale|leek|lettuce|parsnip|pumpkin|radish|red cabbage|rocket|sweet potato|tofu|quinoa|couscous|bulgur|barley|kidney beans|butter beans|cannellini beans|polenta|lemon|lime|pear|peach|orange|strawberries|blueberries|almonds|pumpkin seeds|sunflower seeds|ginger|basil|parsley|coriander|cumin|turmeric|cinnamon").split("|"),
+]);
+for (const ingredient of [...ingredientNames].sort()) {
+  $("#ingredient-options").append(new Option(ingredient));
+}
+
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const accessibilityOptions = [
+  ["large", "large-text", "Larger text"],
+  ["outlines", "strong-outlines", "Stronger control outlines"],
+  ["spacing", "reading-space", "More space between words and lines"],
+  ["targets", "large-targets", "Larger buttons and touch targets"],
+  ["links", "underline-links", "Underline links and navigation"],
+];
+let displayPrefs = {};
+try { displayPrefs = JSON.parse(localStorage.getItem("feedme-display")) || {}; } catch {}
+function applyDisplay() {
+  const root = document.documentElement;
+  root.dataset.theme = displayPrefs.theme === "system" || !displayPrefs.theme
+    ? (systemDark.matches ? "dark" : "light") : displayPrefs.theme;
+  for (const [key, className] of accessibilityOptions)
+    root.classList.toggle(className, !!displayPrefs[key]);
+  $("#theme-switch").textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+}
+function toggleTheme() {
+  displayPrefs.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyDisplay();
+  localStorage.setItem("feedme-display", JSON.stringify(displayPrefs));
+}
+
+// Equipment, cooking cue and ingredient swap for each dish in catalogue order.
+const cookingNotes = [
+  ["Non-stick frying pan and whisk", "Let the tomato juices evaporate before adding the eggs so the omelette folds without tearing.", "Use chopped chives or wilted kale instead of spinach."],
+  ["Saucepan, frying pan and colander", "Reserve a mug of pasta water before draining. Stir it into the sauce a spoonful at a time until glossy.", "Use a short pasta such as fusilli or rigatoni."],
+  ["Small saucepan and wooden spoon", "Stir along the bottom as the oats thicken. Loosen with a splash of milk before serving.", "Use oat milk in place of dairy milk."],
+  ["Knife, chopping board and bowl", "Dice the apple into small pieces and add the oats just before eating for more crunch.", "Try ripe pear instead of apple."],
+  ["Grill tray and grater", "Pat tomato slices dry and toast the bread first to keep the base crisp.", "Use sliced mozzarella instead of cheddar."],
+  ["Saucepan and wide frying pan", "Drain the rice thoroughly. Spread it across the hot pan rather than piling it up so excess steam escapes.", "Try shredded cabbage instead of spinach."],
+  ["Lidded saucepan and spoon", "Crush a few chickpeas against the side of the pan for a thicker stew.", "Use cooked butter beans instead of chickpeas."],
+  ["Knife and baking tray", "Cut wedges to the same thickness and leave space between them. Look for browned edges and a tender centre.", "Swap paprika for dried rosemary."],
+  ["Saucepan and masher or blender", "Dice carrots small so they soften alongside the lentils. Add water gradually after blending to adjust thickness.", "Try parsnip in place of carrot."],
+  ["Chopping board, knife and mixing bowl", "Cut cucumber and tomato to similar sizes and fold the feta in last to keep distinct pieces.", "Use crumbled goat cheese instead of feta."],
+  ["Saucepan, frying pan and tongs", "Brown mushrooms in a single layer before adding garlic; crowded mushrooms tend to steam.", "Use tagliatelle instead of spaghetti."],
+  ["Baking tray, fork and grater", "Test the centre with a fork before splitting. Fluff the potato flesh to catch the melted cheese.", "Use cauliflower florets instead of broccoli."],
+  ["Frying pan, spatula and fork", "Mash the avocado just before serving and keep the toast dry until the egg is ready.", "Use rye bread or a toasted bagel."],
+  ["Lidded jar, spoon and refrigerator", "Allow about five minutes to mix and eight hours to soak. Stir again before serving and loosen with milk as needed.", "Use diced pear instead of berries."],
+  ["Frying pan and wide spatula", "Drain the beans and squeeze moisture from the spinach. Keep filling away from the edge to make flipping easier.", "Use cooked black beans or kidney beans."],
+  ["Mixing bowl, frying pan and spatula", "Make small fritters and wait until the edges hold together before turning. Cook in batches rather than crowding the pan.", "Use thawed, drained peas instead of sweetcorn."],
+];
+function cookingGuide(i) {
+  const [equipment, tip, swap] = cookingNotes[i];
+  const steps = recipes[i][3].split(/(?<=\.)\s+/);
+  return "<h3>Equipment</h3><p>" + safe(equipment) + "</p><h3>Method</h3><ol>" +
+    steps.map(step => "<li>" + safe(step) + "</li>").join("") +
+    "</ol><h3>Cooking tip</h3><p>" + safe(tip) +
+    "</p><h3>Ingredient swap</h3><p>" + safe(swap) + "</p>";
+}
+systemDark.addEventListener("change", applyDisplay);
+applyDisplay();
+
+function displaySettings() {
+  show("Display and accessibility",
+    '<label>Colour theme<select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></label>' +
+    accessibilityOptions.map(([key, , label]) =>
+      '<label class="option"><input type="checkbox" name="' + key + '">' + label + '</label>'
+    ).join("") + '<button id="reset-display">Restore display defaults</button>');
+  const theme = $("#theme");
+  theme.value = displayPrefs.theme || "system";
+  function saveDisplay() {
+    applyDisplay();
+    localStorage.setItem("feedme-display", JSON.stringify(displayPrefs));
+  }
+  theme.onchange = () => {
+    displayPrefs.theme = theme.value;
+    saveDisplay();
+  };
+  for (const input of modal.querySelectorAll('input[type="checkbox"]')) {
+    input.checked = !!displayPrefs[input.name];
+    input.onchange = () => {
+      displayPrefs[input.name] = input.checked;
+      saveDisplay();
+    };
+  }
+  $("#reset-display").onclick = () => {
+    displayPrefs = {};
+    saveDisplay();
+    displaySettings();
+  };
+}
+
 const barcodeIcon =
   '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M6 8v8m3-8v8m3-8v8m4-8v8m2-8v8"/></svg>';
 function scan() {
@@ -6,7 +99,7 @@ function scan() {
     "Scan a barcode",
     '<div class="camera">' +
       barcodeIcon +
-      '<p>Keep the whole barcode in focus, including the space at both ends.</p><button class="primary wide" id="photo">Take photo</button><button class="wide" style="background:white" id="upload">Choose a photo</button><input hidden style="display:none" type="file" accept="image/*" capture="environment" id="take"><input hidden style="display:none" type="file" accept="image/*" id="file"></div><p id="result" role="status"></p><form><label>Or type the barcode number<input name="code" required inputmode="numeric" placeholder="8, 12, 13 or 14 digits" pattern="[0-9]{8}|[0-9]{12,14}"></label><button class="scan wide">Look up product</button></form><button class="link wide" onclick="edit()">Enter food manually</button><small>Photos stay on this device. We send the number to <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> for product details (ODbL).</small>',
+      '<p>Keep the whole barcode in focus, including the space at both ends.</p><button class="primary wide" id="photo">Take photo</button><button class="wide" id="upload">Choose a photo</button><input hidden style="display:none" type="file" accept="image/*" capture="environment" id="take"><input hidden style="display:none" type="file" accept="image/*" id="file"></div><p id="result" role="status"></p><form><label>Or type the barcode number<input name="code" required inputmode="numeric" placeholder="8, 12, 13 or 14 digits" pattern="[0-9]{8}|[0-9]{12,14}"></label><button class="scan wide">Look up product</button></form><button class="link wide" onclick="edit()">Enter food manually</button><small>Photos stay on this device. We send the number to <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> for product details (ODbL).</small>',
   );
   let status = $("#result"),
     field = $("input[name=code]"),

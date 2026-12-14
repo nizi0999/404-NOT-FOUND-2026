@@ -331,3 +331,52 @@ dialog p {
         height: 35px;
     }
 }
+
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 10;
+  transform: translateY(-160%);
+  padding: .75rem;
+  background: white;
+  color: #164d34;
+}
+.skip-link:focus { transform: none; }
+:focus-visible { outline: 3px solid #147bc0; outline-offset: 3px; }
+:root[data-theme="dark"] { color-scheme: dark; }
+[data-theme="dark"] body { background: #101914; color: #f0f6ef; }
+[data-theme="dark"] :is(header, .bar nav, section, dialog, input, select, button, .option, .camera, .stat, .dish .tag) {
+  background: #223129;
+  color: #f0f6ef;
+  border-color: #637a6b;
+}
+[data-theme="dark"] .hero { background: #243e30; }
+[data-theme="dark"] :is(p, small, .today, .link, .feedme-wordmark, a) { color: #cce6d6; }
+[data-theme="dark"] :is(.active, .primary, button:hover) { background: #b8e9c9; color: #102e20; }
+[data-theme="dark"] .tag { color: #193b30; }
+[data-theme="dark"] .dish .tag { color: white; }
+[data-theme="dark"] .danger { color: #ffb9ad; }
+[data-theme="dark"] :focus-visible { outline-color: #8ed8ff; }
+.strong-outlines :is(button, input, select, .option) { outline: 2px solid currentColor; outline-offset: -2px; }
+.strong-outlines :focus-visible { outline: 4px dashed #1684c6; outline-offset: 2px; }
+.large-text body { font-size: 125%; line-height: 1.55; }
+.large-text :is(button, label, select, input, p, small, .bar nav button, .tag) { font-size: 1.12rem; }
+.large-text .bar { flex-wrap: wrap; }
+.reading-space :is(p, li, label, small, .item) {
+  word-spacing: .12em;
+  letter-spacing: .025em;
+  line-height: 1.8;
+}
+.large-targets :is(button, select, input:not([type="checkbox"]), .option) {
+  min-height: 48px;
+}
+.large-targets :is(button, .option) { min-width: 48px; }
+.large-targets .bar { flex-wrap: wrap; }
+.underline-links :is(a, button.link, nav button) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
