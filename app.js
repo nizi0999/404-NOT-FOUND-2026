@@ -294,3 +294,7 @@ function applyLanguage() {
 }
 applyLanguage();
 render();
+
+if (!localStorage.getItem("kitchen")) {
+   setup(0);
+}
