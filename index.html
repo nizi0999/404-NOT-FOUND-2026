@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>FoodSave • My kitchen</title>
+  /><title>Feedme • My kitchen</title>
   <style>
     * {
       box-sizing: border-box;
@@ -426,15 +426,7 @@
   ><link rel="stylesheet" href="refresh.css" />
   <header>
     <div class="wrap bar">
-     <div class="brand">
-    <img
-        src="logo.png"
-        alt="FoodSave Logo"
-        width="45"
-        height="45"
-    >
-    FoodSave
-</div>
+      <div class="brand feedme-wordmark">Feedme<span aria-hidden="true">.</span></div>
       <nav></nav>
       <button class="scan" onclick="scan()">Scan barcode</button
       ><button class="primary" onclick="edit()">＋ Add food</button
@@ -609,25 +601,41 @@
         10,
         ["spinach", "tomato", "egg"],
         "Whisk the eggs. Soften the tomatoes and spinach in a lightly oiled frying pan. Pour in the eggs and cook until set. Fold and serve.",
+        [40,80,2], "Hob",
       ],
       [
         "Tomato & spinach pasta",
         20,
         ["tomato", "spinach", "pasta", "cheddar"],
         "Boil the pasta according to the packet. Soften the tomatoes in oil, stir in spinach, then toss with drained pasta and grated cheddar.",
+        [100,40,90,20], "Hob",
       ],
       [
         "Banana porridge",
         8,
         ["banana", "oats", "milk"],
         "Simmer oats in milk, stirring until thick. Mash half a banana into the oats and slice the rest on top.",
+        [1,45,200], "Hob",
       ],
       [
         "Apple yoghurt bowl",
         5,
         ["apple", "yoghurt", "oats"],
         "Chop an apple and spoon it over yoghurt. Sprinkle with oats and stir.",
+        [1,150,30], null,
       ],
+      ["Cheesy tomato toast",10,["bread","tomato","cheddar"],"Toast the bread, cover with sliced tomato and grated cheddar, then grill until bubbling.",[60,80,30],"Oven"],
+      ["Spinach fried rice",30,["rice","spinach","egg"],"Boil the rice according to the packet and drain well. Scramble the egg in an oiled pan, then stir in spinach and rice until steaming hot.",[70,50,1],"Hob"],
+      ["Tomato chickpea stew",20,["chickpeas","tomato","onion"],"Soften chopped onion in oil. Add chopped tomatoes, drained cooked chickpeas and a splash of water. Simmer until thickened.",[150,180,50],"Hob"],
+      ["Crispy potato wedges",40,["potato","paprika"],"Heat the oven to 220°C. Cut the potato into slim wedges, toss with oil and paprika and roast for 30–35 minutes, turning halfway.",[250,2],"Oven"],
+      ["Carrot and red lentil soup",30,["carrot","red lentils","onion"],"Soften diced onion and carrot in oil. Add rinsed red lentils and 400 ml water per person. Simmer until tender, then mash or blend.",[120,55,40],"Hob"],
+      ["Cucumber and feta salad",8,["cucumber","feta","tomato"],"Chop the cucumber and tomatoes into bite-sized pieces. Toss with olive oil and crumble the feta over the top.",[100,50,100],null],
+      ["Garlic mushroom spaghetti",20,["spaghetti","mushroom","garlic"],"Boil spaghetti. Brown sliced mushrooms in oil, stir in crushed garlic, then toss with the pasta and a splash of cooking water.",[85,100,5],"Hob"],
+      ["Broccoli cheddar jacket potato",65,["potato","broccoli","cheddar"],"Prick the potato and bake at 200°C until soft, about an hour. Finely chop the broccoli, toss with oil and roast alongside for the last 12 minutes. Split the potato and fill with broccoli and grated cheese.",[250,80,35],"Oven"],
+      ["Avocado egg toast",12,["avocado","egg","bread"],"Toast bread in a frying pan, then fry the egg until set. Mash avocado onto the toast and top with the egg.",[75,1,60],"Hob"],
+      ["Berry overnight oats",485,["oats","milk","berries"],"Mix oats and milk in a covered jar. Refrigerate for at least 8 hours, then stir and top with berries.",[45,120,65],null],
+      ["Spinach and bean quesadilla",15,["tortilla","beans","spinach","cheddar"],"Wilt spinach in a pan. Mash drained cooked beans onto a tortilla, add spinach and cheese and fold. Pan-toast both sides until crisp and hot in the centre.",[60,80,30,25],"Hob"],
+      ["Sweetcorn fritters",20,["sweetcorn","egg","flour"],"Drain the corn and mix with beaten egg and flour. Drop spoonfuls into a lightly oiled pan, flatten and cook on both sides until golden and set throughout.",[120,1,35],"Hob"],
     ];
     function rank() {
       return recipes
@@ -657,43 +665,9 @@
         .sort((a, b) => b.score - a.score);
     }
     function dish(i) {
-      let filling = "";
-      for (let n = 0; n < 24; n++) {
-        let x = 150 + Math.cos(n * 2.4) * Math.sqrt(n) * 18,
-          y = 112 + Math.sin(n * 2.4) * Math.sqrt(n) * 17;
-        filling +=
-          '<g transform="translate(' +
-          x +
-          " " +
-          y +
-          ") rotate(" +
-          n * 89 +
-          ')">' +
-          (i < 2
-            ? n % 3 === 0
-              ? '<circle r="14" fill="#dc472a"/><circle r="10" fill="#ff8461"/><path d="M0 -10V10M-10 0H10" stroke="#ffcd8a" stroke-width="3"/>'
-              : '<path d="M-17 0Q-4-21 18 0Q0 19-17 0" fill="' +
-                (n % 2 ? "#387844" : "#649940") +
-                '"/><path d="M-16 0H10" stroke="#aad065" stroke-width="2"/>'
-            : n % 2
-              ? '<ellipse rx="10" ry="5" fill="#bc7940"/>'
-              : '<circle r="15" fill="' +
-                (i === 2 ? "#ffe494" : "#ff9570") +
-                '"/><circle r="5" fill="#dca251"/>') +
-          "</g>";
-      }
-      return (
-        '<svg viewBox="0 0 420 190"><g transform="translate(70 -7)"><path d="M240 126L380 46" stroke="#213f38" stroke-width="30" stroke-linecap="round"/><circle cx="150" cy="112" r="122" fill="#e7bd79"/><circle cx="150" cy="106" r="122" fill="' +
-        (i ? "#fffef7" : "#24413d") +
-        '"/><circle cx="150" cy="106" r="108" fill="' +
-        (i > 1 ? "#f3ddba" : "#ffbd45") +
-        '"/>' +
-        filling +
-        (i === 0
-          ? '<path d="M46 88Q134 148 250 144C215 240 57 236 46 88" fill="#ffdc63" stroke="#efa12f" stroke-width="5"/><path d="M78 126q40 62 111 55" fill="none" stroke="#ffed93" stroke-width="12" stroke-linecap="round"/>'
-          : "") +
-        '</g><g fill="#568f46"><path d="M48 160Q8 166 9 132Q39 127 48 160M49 157Q39 121 77 113Q82 139 49 157M375 147Q392 112 416 130Q400 156 375 147"/></g></svg>'
-      );
+      const column = i % 4, row = Math.floor(i / 4);
+      return '<div class="recipe-photo" role="img" aria-label="' + safe(recipes[i][0]) +
+        '" style="background-position:' + column * 100 / 3 + '% ' + row * 100 / 3 + '%"></div>';
     }
     function card(r) {
       return (
@@ -717,7 +691,7 @@
       let r = rank().find((x) => x.i === i);
       show(
         r.name,
-        "<p>" +
+        '<div class="dish">' + dish(i) + '</div><p>' +
           r.time +
           " minutes · Serves " +
           (profile.people || 1) +
@@ -730,12 +704,7 @@
             .map(
               (x, j) =>
                 "<li>" +
-                [
-                  [40, 80, 2],
-                  [100, 40, 90, 20],
-                  [1, 45, 200],
-                  [1, 150, 30],
-                ][i][j] *
+                recipes[i][4][j] *
                   (profile.people || 1) +
                 (["banana", "apple", "egg"].includes(x)
                   ? " × "
@@ -806,7 +775,7 @@
     }
     function render() {
       $("#setupLink").textContent = profile.lang ? "Settings" : "Set up";
-      $(".avatar").textContent = (profile.first || "FoodSave")[0].toUpperCase();
+      $(".avatar").textContent = (profile.first || "Feedme")[0].toUpperCase();
       $("nav").innerHTML = names
         .map(
           (name, i) =>

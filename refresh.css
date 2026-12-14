@@ -11,6 +11,25 @@ button {
 .brand {
   margin-right: auto;
 }
+.feedme-wordmark {
+  display: inline-block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.07em;
+  color: #24533b;
+}
+.feedme-wordmark span { color: #d76b28; }
+.dish { container-type: size; }
+.recipe-photo {
+  position: absolute;
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: url("images/feedme-recipes.jpg") no-repeat;
+  background-size: 400% 400%;
+}
 nav {
   margin-right: auto;
   gap: 3px;

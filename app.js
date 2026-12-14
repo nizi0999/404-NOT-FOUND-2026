@@ -19,7 +19,7 @@ function scan() {
   };
   async function lookup(code, n) {
     field.value = code;
-    status.textContent = "Looking up " + code + "â€¦";
+    status.textContent = "Looking up " + code + "…";
     let known = [...foods, ...data.log].find((f) => f.barcode === code);
     let product = {
       code,
@@ -56,7 +56,7 @@ function scan() {
     if (!file) return;
     let n = ++attempt;
     e.target.value = "";
-    status.textContent = "Reading photoâ€¦";
+    status.textContent = "Reading photo…";
     try {
       let img = await createImageBitmap(file),
         code;
@@ -76,7 +76,7 @@ function scan() {
     } catch {
       if (n === attempt)
         status.textContent =
-          "Couldnâ€™t read that photo. Try a closer shot in good light or type the number below.";
+          "Couldn’t read that photo. Try a closer shot in good light or type the number below.";
     }
   };
 }
@@ -128,28 +128,28 @@ function decodePhoto(img) {
 const languages = [
   "English",
   "Deutsch",
-  "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©",
-  "EspaÃ±ol",
-  "Ð ÑƒÑÑÐºÐ¸Ð¹",
-  "FranÃ§ais",
-  "PortuguÃªs",
+  "العربية",
+  "Español",
+  "Русский",
+  "Français",
+  "Português",
 ];
 const labels = [
   "Dashboard|My pantry|Recipes|Impact",
-  "Ãœbersicht|Vorrat|Rezepte|Bilanz",
-  "Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©|Ø§Ù„Ù…Ø®Ø²Ù†|ÙˆØµÙØ§Øª|Ø§Ù„Ø£Ø«Ø±",
+  "Übersicht|Vorrat|Rezepte|Bilanz",
+  "الرئيسية|المخزن|وصفات|الأثر",
   "Inicio|Despensa|Recetas|Impacto",
-  "Ð“Ð»Ð°Ð²Ð½Ð°Ñ|Ð—Ð°Ð¿Ð°ÑÑ‹|Ð ÐµÑ†ÐµÐ¿Ñ‚Ñ‹|Ð˜Ñ‚Ð¾Ð³Ð¸",
-  "Accueil|RÃ©serve|Recettes|Bilan",
-  "InÃ­cio|Despensa|Receitas|Impacto",
+  "Главная|Запасы|Рецепты|Итоги",
+  "Accueil|Réserve|Recettes|Bilan",
+  "Início|Despensa|Receitas|Impacto",
 ];
 let draft;
 function preference(i, ings, time) {
   let penalty = time > Number(profile.time) ? 40 : 0;
   if (
     profile.gear?.length &&
-    !profile.gear.includes(["Hob", "Hob", "Hob", "No cooking"][i]) &&
-    i !== 3
+    recipes[i][5] &&
+    !profile.gear.includes(recipes[i][5])
   )
     penalty += 35;
   if (
@@ -160,8 +160,8 @@ function preference(i, ings, time) {
     penalty += 100;
   return -penalty;
 }
-function setup(step) {
-  if (!step) draft = structuredClone(profile);
+function setup(step = 0, resume = false) {
+  if (!resume) draft = structuredClone(profile);
   const options = (key, list) =>
     '<div class="choices">' +
     list
@@ -197,7 +197,7 @@ function setup(step) {
   const screens = [
     [
       "Your kitchen",
-      "<p>Personalise FoodSave on this device. You can change these settings any time.</p><label>Navigation language" +
+      "<p>Personalise Feedme on this device. You can change these settings any time.</p><label>Navigation language" +
         select("lang", languages) +
         '</label><small>Recipes and instructions are in English.</small><label>First name<input name="first" maxlength="24" placeholder="Your name" value="' +
         safe(draft.first || "") +
@@ -207,16 +207,16 @@ function setup(step) {
         select("age", [
           "Prefer not to say",
           "Under 18",
-          "18â€“24",
-          "25â€“34",
-          "35â€“44",
+          "18–24",
+          "25–34",
+          "35–44",
           "45+",
         ]) +
         "</label>",
     ],
     [
       "Cooking for your household",
-      "<label>People to feed Â· <output>" +
+      "<label>People to feed · <output>" +
         (draft.people || 1) +
         '</output><input type="range" min="1" max="12" name="people" value="' +
         (draft.people || 1) +
@@ -224,7 +224,7 @@ function setup(step) {
         select("time", ["15", "30", "45", "60", "90"]) +
         "</label><p>What do you prefer?</p>" +
         options("diet", ["Vegetarian", "Beef", "Pork", "Chicken", "Fish"]) +
-        "<small>The four starter recipes are vegetarian.</small>",
+        "<small>The recipe collection is vegetarian.</small>",
     ],
     [
       "Your preferences",
@@ -308,13 +308,13 @@ function setup(step) {
   if (step)
     $("#back").onclick = () => {
       collect();
-      setup(step - 1);
+      setup(step - 1, true);
     };
   $("form").onsubmit = (e) => {
     e.preventDefault();
     collect();
    if (step < screens.length - 1) {
-    return setup(step + 1);
+    return setup(step + 1, true);
 }
     draft.avoid = [...draft.skip, ...draft.dislikes.split(",")]
       .map((x) =>
