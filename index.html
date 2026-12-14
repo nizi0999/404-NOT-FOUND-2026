@@ -945,3 +945,59 @@
         html;
       modal.showModal();
     }
+    function edit(id, product) {
+      let f = foods.find((x) => x.id === id);
+      show(
+        f ? "Edit food" : "Add food",
+        '<form><label>Food name<input required maxlength="60" name="name" placeholder="e.g. Spinach" value="' +
+          safe(f?.name || product?.name || "") +
+          '"></label><label>Quantity<input required maxlength="32" name="qty" placeholder="e.g. 150 g" value="' +
+          safe(f?.qty || product?.qty || "") +
+          '"></label><label>Date type<select name="type"><option>Use by</option><option ' +
+          (f?.type === "Best before" ? "selected" : "") +
+          '>Best before</option></select></label><label>Date<input type="date" required name="date" value="' +
+          (f?.date || "") +
+          '"></label><button class="primary wide">' +
+          (f ? "Save changes" : "Add to pantry") +
+          "</button></form>" +
+          (f
+            ? '<div class="flex actions"><button class="tag" id="use">Used</button><button class="gold" id="waste">Wasted</button><button class="danger" id="remove">Delete</button></div>'
+            : ""),
+      );
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        let v = Object.fromEntries(new FormData(e.target));
+        if (!v.name.trim() || !v.qty.trim())
+          return alert("Enter a food name and quantity.");
+        if (f) Object.assign(f, v);
+        else foods.push({ ...v, barcode: product?.code, id: Date.now() });
+        save(f ? "Changes saved" : "Added to pantry");
+      };
+      if (!f)
+        $("form").insertAdjacentHTML(
+          "afterbegin",
+          product
+            ? "<p>Barcode " +
+                safe(product.code) +
+                " · " +
+                safe(product.source) +
+                "</p><small>Check the details and enter the date from the pack.</small>"
+            : '<button type="button" class="wide scan" onclick="scan()">Scan a barcode</button>',
+        );
+      if (f) {
+        function remove(action) {
+          if (action) data.log.unshift({ ...f, action, when: date() });
+          foods.splice(foods.indexOf(f), 1);
+          save(action ? "Recorded as " + action.toLowerCase() : "Item deleted");
+        }
+        $("#use").onclick = () => remove("Used");
+        $("#waste").onclick = () => remove("Wasted");
+        $("#remove").onclick = () => {
+          if (confirm("Delete this item without recording it?")) remove();
+        };
+      }
+    }
+  </script>
+  <script src="zxing.js"></script>
+  <script src="app.js"></script>
+</html>
